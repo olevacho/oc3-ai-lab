@@ -1,0 +1,31 @@
+{
+  "agent_class": "Oc3ailab_SeoReadabilityRewriteAgent",
+  "agent_label": "SEO Readability Rewrite (Safe HTML)",
+  "version": "1.0.0",
+
+  "step_plan": [
+  "detect_language",
+  "assess_readability",
+  "rewrite_if_needed"
+	]
+,
+
+  "tos": {
+    "version": "1.0.0",
+    "hash": "",
+    "content_file": "tos.txt"
+  },
+
+  "scopes": [
+    "read:post_content",
+    "write:post_content",
+    "call:llm"
+  ],
+
+  "risk_notes": [
+    "May send extracted text segments (without HTML markup) to an LLM provider",
+    "Creates a WordPress post revision before modifying content",
+    "Automatically rewrites text if readability score is below configured threshold"
+  ]
+}
+

@@ -1,0 +1,387 @@
+
+#oc3ailabResultModal pre {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-family: "Fira Code", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Scrollbar styling */
+#oc3ailabResultModal pre::-webkit-scrollbar {
+    width: 8px;
+}
+#oc3ailabResultModal pre::-webkit-scrollbar-thumb {
+    background: #adb5bd;
+    border-radius: 4px;
+}
+#oc3ailabResultModal pre::-webkit-scrollbar-track {
+    background: #f1f3f5;
+}
+
+/* ---------- Markdown-like Styling ---------- */
+
+/* Headings (#, ##, ###) */
+#oc3ailabResultModal pre {
+    counter-reset: md-headings;
+}
+#oc3ailabResultModal pre:before {
+    content: "";
+}
+
+/* Style lines that start with ### (level 3 headings) */
+#oc3ailabResultModal pre span.md-h3 {
+    display: block;
+    font-weight: bold;
+    font-size: 15px;
+    color: #0d6efd;
+    margin-top: 10px;
+}
+
+/* Bold text **bold** */
+#oc3ailabResultModal pre span.md-bold {
+    font-weight: bold;
+    color: #495057;
+}
+
+/* Lists (-, *) */
+#oc3ailabResultModal pre span.md-list {
+    color: #198754; /* green for bullet lists */
+    font-weight: bold;
+}
+
+/* Code (inline backticks `code`) */
+#oc3ailabResultModal pre span.md-code {
+    background: #e9ecef;
+    padding: 2px 4px;
+    border-radius: 4px;
+    color: #d63384; /* pinkish code color */
+    font-family: monospace;
+}
+
+/* Numbered list */
+#oc3ailabResultModal pre span.md-number {
+    color: #fd7e14; /* orange for numbers */
+    font-weight: bold;
+}
+
+
+/* Modal container */
+#oc3ailabDetailModal .modal-content {
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+#oc3ailabDetailModal .modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 15px 20px;
+}
+#oc3ailabDetailModal .modal-header .modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #343a40;
+}
+#oc3ailabDetailModal .modal-header .close {
+    font-size: 24px;
+    color: #6c757d;
+}
+
+/* Modal Body */
+#oc3ailabDetailModal .modal-body {
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+/* Headings inside modal */
+#oc3ailabDetailModal h4 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #0d6efd;
+    margin-bottom: 10px;
+}
+#oc3ailabDetailModal h5 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 15px;
+}
+#oc3ailabDetailModal h6 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #495057;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* Alerts for details */
+#oc3ailabDetailModal .alert {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 12px 15px;
+    font-size: 14px;
+    color: #495057;
+}
+#oc3ailabDetailModal .alert strong {
+    color: #212529;
+    font-weight: 600;
+    margin-right: 5px;
+}
+#oc3ailabDetailModal .alert a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+#oc3ailabDetailModal .alert a:hover {
+    text-decoration: underline;
+}
+
+/* Preformatted text block */
+#oc3ailabDetailModal pre {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-family: "Fira Code", "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Scrollbar styling for pre */
+#oc3ailabDetailModal pre::-webkit-scrollbar {
+    width: 8px;
+}
+#oc3ailabDetailModal pre::-webkit-scrollbar-thumb {
+    background: #adb5bd;
+    border-radius: 4px;
+}
+#oc3ailabDetailModal pre::-webkit-scrollbar-track {
+    background: #f1f3f5;
+}
+
+/* Links inside modal */
+#oc3ailabDetailModal a[target="blank"] {
+    font-weight: 500;
+}
+
+/* Extra spacing for blocks */
+#oc3ailabDetailModal .seo-result-modal-content > div,
+#oc3ailabDetailModal .seo-result-modal-content > h5,
+#oc3ailabDetailModal .seo-result-modal-content > h6 {
+    margin-bottom: 15px;
+}
+
+
+#oc3ailabAddTaskBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff; /* Text color white */
+    /*background: linear-gradient(45deg, #0073aa, #0dcaf0);*/
+    background-color:#0073aa;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.25);
+    position: relative;
+    text-decoration: none;
+}
+
+#oc3ailabAddTaskBtn:hover {
+    /*background: linear-gradient(45deg, #0b5ed7, #0bb4d8);*/
+    background-color: #111;
+    box-shadow: 0 6px 12px rgba(13, 110, 253, 0.35);
+    transform: translateY(-2px);
+}
+
+#oc3ailabAddTaskBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 6px rgba(13, 110, 253, 0.25);
+}
+
+/* White cross icon */
+#oc3ailabAddTaskBtn::before {
+    content: "\271A"; /* ✚ */
+    font-size: 18px;
+    margin-right: 8px;
+    display: inline-block;
+    line-height: 1;
+    color: #fff; /* Icon color white */
+}
+
+   .s4baiag_danger {
+        animation: fadeInOut 2s infinite;
+      }
+
+      @keyframes fadeInOut {
+        0%, 100% { opacity: 0; }
+        50% { opacity: 1; }
+      }
+      
+    .s4baiag_danger{
+        color:#dc3545 !important;
+        
+    }
+    
+    .oc3ailab_modal_tools{
+        margin:20px;
+        text-align: right;
+    }   
+ 
+    #oc3ailabAddTaskBtn{
+        display: inline-block;
+        /*float:right;*/
+    }
+    
+    #oc3ailab-search-clear, #oc3ailab-search-btn{
+        height:90%;
+       
+    }
+    .oc3ailab-page-container{
+  max-width: 1366px;
+  margin: 0 auto;
+}
+
+.oc3ailab-cron-card,
+.oc3ailab-actions-card{
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.oc3ailab-cron-card .card-body,
+.oc3ailab-actions-card .card-body{
+  flex: 1 1 auto;
+}
+
+/* status "no jump" */
+.oc3ailab-status{
+  display: inline-flex;
+  align-items: center;
+  min-width: 140px;
+  height: 18px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+.oc3ailab-status.is-hidden{ opacity: 0; }
+
+.oc3ailab-interval{
+  width: 160px;
+  min-width: 160px;
+}
+#oc3al_freeAddTaskBtn,#oc3ailab_reset_tasks_btn{
+    min-width: 200px;
+}
+
+#oc3al_proAddTaskBtn{
+min-width: 200px;
+font-family: Verdana,Arial,sans-serif;
+  font-size: 1em;
+}
+
+.oc3ailab-actions-card.is-info-highlight {
+  background: #f8fafc; /* very light gray/blue */
+  border-left: 4px solid #2271b1; /* WP blue */
+}
+
+.oc3ailab-actions-card.is-info-highlight strong {
+  font-size: 14px;
+}
+
+.oc3ailab-actions-card.is-info-highlight p {
+  color: #50575e;
+}
+
+.oc3ailab-actions-card.is-info-highlight a {
+  font-weight: 500;
+}
+
+.oc3ailab-actions-card.is-info-highlight strong{
+    font-family: Verdana,Arial,sans-serif;
+    font-size: 1.1em;
+}
+
+.form-check{
+    margin-top:20px;
+    margin-bottom:20px;
+}
+@media (max-width: 768px) {
+  .oc3ailab-interval { width: 100%; min-width: 0; }
+}
+
+/* Better mobile wrapping */
+@media (max-width: 768px) {
+  .oc3ailab-interval { width: 100%; min-width: 0; }
+  .oc3ailab-status { margin-left: 0 !important; margin-top: 8px; }
+}
+    
+    
+    
+@media (max-width: 1380px) {
+
+}
+
+@media (max-width: 1300px) {
+
+}
+
+@media (max-width: 1180px) {
+
+}
+
+@media (max-width: 782px) {
+    
+
+    
+}
+
+
+@media (max-width: 992px) {
+    
+
+
+}
+
+@media (max-width: 768px) {
+
+
+}
+
+@media (max-width: 520px){
+
+
+}
+
+@media (max-width: 480px) {
+
+}
+
+
+@media (max-width: 480px){
+
+}

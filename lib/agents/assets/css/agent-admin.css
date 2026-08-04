@@ -1,0 +1,65 @@
+
+
+#s4aiag-task-loader {
+    min-height: 40px; /* adjust based on spinner size */
+    display: flex;
+    align-items: center;
+    visibility: hidden;
+}
+#s4aiag-task-loader.show {
+    visibility: visible;
+}
+
+.s4aiag-task-loader {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    visibility: hidden;
+}
+.s4aiag-task-loader.show {
+    visibility: visible;
+}
+
+
+
+
+/* models page*/
+@media (max-width: 1380px) {
+
+    
+}
+
+@media (max-width: 1300px) {
+    
+}
+
+@media (max-width: 1180px) {
+
+}
+
+@media (max-width: 782px) {
+   
+}
+@media (max-width: 768px) {
+   
+}
+
+
+@media (max-width: 768px) {
+   
+
+}
+@media (max-width: 520px){
+
+    
+    
+}
+
+@media (max-width: 480px) {
+    
+}
+
+
+@media (max-width: 480px){
+   
+}

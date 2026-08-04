@@ -1,0 +1,22 @@
+{
+  "agent_class": "Oc3ailab_SeoCompareUrlsAgent",
+  "agent_label": "SEO Compare: URL vs URL",
+  "version": "1.0.0",
+
+  "step_plan": ["fetch_url1", "fetch_url2", "compare_seo"],
+
+  "tos": {
+    "version": "1.0.0",
+    "hash": "",
+    "content_file": "tos.txt"
+  },
+
+  "scopes": [
+    "read:external_url"
+  ],
+
+  "risk_notes": [
+    "May send both URLs' HTML to LLM provider"
+  ]
+}
+
