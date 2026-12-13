@@ -89,7 +89,8 @@ if(true){
                 ?>
                 
                 <h3 class="oc3ailab_instruction2" style="text-align: center;">
-                                                    <?php echo esc_html__('Just put', 'oc3-ai-lab'); ?> <span id="oc3ailab_shortcode" style="cursor: pointer;" onClick="oc3al_utils.CopyToClipboardInnerHtml(event,'oc3ailab_shortcode');">[oc3ailab_chatbot]</span> <?php echo esc_html__('into any page or post to display chatbot.', 'oc3-ai-lab'); ?> 
+                    <span id="oc3ailab_selected_chatbot_name" hidden></span>
+                                                    <?php echo esc_html__('Just put', 'oc3-ai-lab'); ?> <span id="oc3ailab_shortcode" style="cursor: pointer;" onClick="oc3al_utils.CopyToClipboardInnerHtml(event,'oc3ailab_shortcode',true);">[oc3ailab_chatbot]</span> <?php echo esc_html__('into any page or post to display chatbot.', 'oc3-ai-lab'); ?> 
                 </h3>
                 <h4 class="oc3ailab_instruction" style="text-align: center;">
                                                     <?php echo esc_html__('Important and required fields are marked by *  ', 'oc3-ai-lab'); ?> 
@@ -1766,6 +1767,7 @@ if(true){
         oc3ailabRowsOptions['total_Rows'] = '.oc3ailab_totals';
         
         oc3al_chatbot_list = new Oc3ailabChatGptManager(oc3ailabRowsOptions);
+        oc3al_chatbot_list.turnProvider('oc3ailab_chatbot_chat_provider', '');
         
         console.log(oc3ailab_default_chatbot_options);
         });

@@ -22,6 +22,8 @@ if (!class_exists('OC3AiLab')) {
             include_once OC3AILAB_PATH . "/lib/integrations/anthropic/Anthropic.php";
             $anth = new OC3AiLab_Anthropic();
             $this->integrations['anthropic'] = $anth;
+            require_once OC3AILAB_PATH . '/lib/integrations/n8n/N8n.php';
+            $this->integrations['n8n'] = new OC3AiLab_N8n();
         }
 
         public function enqueueScripts() {

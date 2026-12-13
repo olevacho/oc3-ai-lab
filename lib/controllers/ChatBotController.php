@@ -544,6 +544,16 @@ if (!class_exists('OC3AiLab_ChatBotController')) {
 	try {
 			
                 $data = $this->chatSubmitRequest( $new_message2,  $filtered_params2);
+
+                if (!empty($data['response_api_error'])) {
+                    $status = isset($data['code']) ? (int) $data['code'] : 500;
+                    $status = ($status >= 400 && $status <= 599) ? $status : 500;
+
+                    return new WP_REST_Response([
+                        'success' => false,
+                        'message' => apply_filters('oc3ailab_exception', $data['reply']),
+                    ], $status);
+                }
                 
 		return new WP_REST_Response( [
 				'success' => true,
@@ -683,6 +693,10 @@ if (!class_exists('OC3AiLab_ChatBotController')) {
 			];
 
 			
+                        if (!empty($reply['response_api_error'])) {
+                            $restRes['response_api_error'] = true;
+                        }
+
 			return $restRes;
 
 		}

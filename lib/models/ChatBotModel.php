@@ -6,6 +6,7 @@ if (!defined('ABSPATH'))
 if (!class_exists('OC3AiLab_ChatBotModel')) {
 
     class OC3AiLab_ChatBotModel {
+        private const N8N_OPTIONS_KEY = 'oc3ailab_n8n';
         public $exclude_default_assistant = true;
         
                 
@@ -21,6 +22,9 @@ if (!class_exists('OC3AiLab_ChatBotModel')) {
                 $bot_options = $row->bot_options;
                 $new_bot_options = [];
                 foreach ($bot_options as $idx => $b_opt) {
+                    if ($idx === self::N8N_OPTIONS_KEY) {
+                        continue;
+                    }
                     if ($idx == 'compliance_text') {
                         $allowed = array(
                             'a' => array(
@@ -108,6 +112,9 @@ if (!class_exists('OC3AiLab_ChatBotModel')) {
                 $bot_options = $row->bot_options;
                 $new_bot_options = [];
                 foreach ($bot_options as $idx => $b_opt) {
+                    if ($idx === self::N8N_OPTIONS_KEY) {
+                        continue;
+                    }
                     if ($idx == 'compliance_text') {
                         $allowed = array(
                             'a' => array(
@@ -173,11 +180,26 @@ if (!class_exists('OC3AiLab_ChatBotModel')) {
             return $uploaded_file;
         }
 
+        public function getRawChatBotOptions($chatbot_hash = '') {
+            global $wpdb;
+
+            $encoded = $wpdb->get_var($wpdb->prepare(
+                "SELECT bot_options FROM {$wpdb->prefix}oc3ailab_chatbots WHERE hash_code = %s",
+                $chatbot_hash
+            ));
+            $decoded = json_decode((string) $encoded, true);
+
+            return is_array($decoded) ? $decoded : [];
+        }
+
         public function storeChatBotOptions($chatbot_hash = '', $data = []) {
 
             $current_chat_bot = $this->getChatBotSettings($chatbot_hash);
             if (is_object($current_chat_bot) && isset($current_chat_bot->id) && $current_chat_bot->id > 0) {
-                $res = $this->updateChatBotOptions($chatbot_hash, $data, $current_chat_bot->bot_options);
+                $old_options = $this->getRawChatBotOptions($chatbot_hash);
+                $integrationchatbot = (int) $current_chat_bot->type_of_chatbot === 10000
+                    && !isset($data['botprovider']);
+                $res = $this->updateChatBotOptions($chatbot_hash, $data, $old_options, $integrationchatbot);
             } else {
                 $res = $this->insertChatBotSettingsOptions($chatbot_hash, $data);
             }
@@ -203,12 +225,16 @@ if (!class_exists('OC3AiLab_ChatBotModel')) {
             return $wpdb->insert_id;
         }
 
-        public function updateChatBotOptions($chatbot_hash = '', $data = [], $old_data = []) {
+        public function updateChatBotOptions($chatbot_hash = '', $data = [], $old_data = [], $integrationchatbot = false) {
 
             global $wpdb;
             $donottouched = [];
-            $botprovider = isset($data['botprovider']) && (int)$data['botprovider'] > 0? (int)$data['botprovider']: 1;
-            unset($data['botprovider']);
+            if ($integrationchatbot) {
+                $botprovider = 10000;
+            } else {
+                $botprovider = isset($data['botprovider']) && (int) $data['botprovider'] > 0 ? (int) $data['botprovider'] : 1;
+                unset($data['botprovider']);
+            }
             foreach ($old_data as $key => $value) {
                 if (!array_key_exists($key, $data)) {
                     $donottouched[$key] = $value;
@@ -351,6 +377,9 @@ if (!class_exists('OC3AiLab_ChatBotModel')) {
                 $bot_options = json_decode($row->bot_options);
                 $new_bot_opts = new stdClass();
                 foreach($bot_options as $idx => $bot_opt){
+                    if ($idx === self::N8N_OPTIONS_KEY) {
+                        continue;
+                    }
                     $iidx = sanitize_text_field($idx);
                     if($idx == 'custom_css'){
                         $new_bot_opts->$iidx = wp_strip_all_tags($bot_opt);
@@ -513,6 +542,9 @@ if (!class_exists('OC3AiLab_ChatBotModel')) {
                 $bot_options = json_decode($row->bot_options);
                 $new_bot_opts = new stdClass();
                 foreach($bot_options as $idx => $bot_opt){
+                    if ($idx === self::N8N_OPTIONS_KEY) {
+                        continue;
+                    }
                     $iidx = sanitize_text_field($idx);
                     if($idx == 'custom_css'){
                         $new_bot_opts->$iidx = wp_strip_all_tags($bot_opt);

@@ -1,0 +1,109 @@
+{
+  "name": "OC3 AI Lab - Managed by OC3 AI Lab",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "oc3-ai-lab-managed-by-oc3",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "805cf782-b2be-47c4-a11e-79ca5d3e465b",
+      "name": "Webhook",
+      "webhookId": "f0f80363-76bd-46b5-a6dd-60adc23489be"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { chatInput, sessionId, history = [] } = $input.first().json.body;\nif (typeof chatInput !== 'string' || typeof sessionId !== 'string' || !Array.isArray(history)) {\n  throw new Error('Expected chatInput and sessionId strings and a history array.');\n}\nconst messages = history.map(({ role, content }) => {\n  if (!['user', 'assistant'].includes(role) || typeof content !== 'string') {\n    throw new Error('History entries must contain a user or assistant role and string content.');\n  }\n  return { role, content };\n});\nmessages.push({ role: 'user', content: chatInput });\nreturn [{ json: { messages } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "f903e7d9-1ffa-4f86-abe6-9c14224fa900",
+      "name": "Build Messages"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { model: \"gpt-4o-mini\", messages: $json.messages } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "7b0d572e-fc90-4792-b21f-3d4b3524f306",
+      "name": "OpenAI Chat Completions"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ (() => { const output = $json.choices?.[0]?.message?.content; if (typeof output !== \"string\" || !output.trim()) throw new Error(\"OpenAI did not return a text reply.\"); return { output }; })() }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        0
+      ],
+      "id": "9b9cc699-1258-4f37-837a-aac1c6010a76",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Messages": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Chat Completions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Completions": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

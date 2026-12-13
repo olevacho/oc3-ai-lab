@@ -122,37 +122,11 @@ if (!class_exists('OC3AiLab_Anthropic')) {
                 return $stored_result;
             }
             
-            global $wpdb;
-            
-            $row = $wpdb->get_row(/* phpcs:ignore WordPress.DB.DirectDatabaseQuery */
-                    $wpdb->prepare("SELECT * FROM " . $wpdb->prefix . "oc3ailab_chatbots WHERE hash_code LIKE %s  ", [$chatbot_hash]));
-            if (!is_object($row) ) {
-                return $stored_result;
-                
-            } 
+            require_once OC3AILAB_PATH . '/lib/models/ChatBotModel.php';
+            $model = new OC3AiLab_ChatBotModel();
+            $old_options = $model->getRawChatBotOptions($chatbot_hash);
             $new_bot_options = [];
-            $row->bot_options = json_decode($row->bot_options);
-                if (json_last_error() == JSON_ERROR_NONE){
-                $bot_options = $row->bot_options;
-                
-                foreach ($bot_options as $idx => $b_opt) {
-                    if ($idx == 'compliance_text') {
-                        $allowed = array(
-                            'a' => array(
-                                'href' => array(),
-                                'title' => array(),
-                                'target' => array(),
-                                'style' => array()   
-                            )
-                        );
-                        $new_bot_options[sanitize_text_field($idx)] = wp_kses($b_opt,$allowed);
-                        continue;
-                    }
-                    $new_bot_options[sanitize_text_field($idx)] = sanitize_text_field($b_opt);
-                }
 
-            }
-                
             $new_bot_options['botprovider'] = sanitize_text_field($oc3ailab_botprovider);
             $new_bot_options['botprovider_label'] = sanitize_text_field($oc3ailab_botprovider);
 
@@ -185,16 +159,7 @@ if (!class_exists('OC3AiLab_Anthropic')) {
                     $new_bot_options['max_tokens_anthropic']  = $new_bot_options['max_tokens']  = sanitize_text_field(wp_unslash($_POST[ 'oc3ailab_chatbot_max_tokens_anthropic']));
             }
 
-            $encoded = wp_json_encode($new_bot_options);
-            $res = $wpdb->update(/* phpcs:ignore WordPress.DB.DirectDatabaseQuery */
-                    $wpdb->prefix . 'oc3ailab_chatbots',
-                            array(
-                                'bot_options' => $encoded,
-                                'type_of_chatbot' => 10000/*if >= 10000 are custom providers. Only those which has 10000 are displayed in chatbots tab. If value >= 10000 then it does not matter what is it. Plugin should check botprovider_label option */
-                                ),
-                            array('hash_code' => $chatbot_hash),
-                            array('%s','%d'),
-                            array('%s'));
+            $model->updateChatBotOptions($chatbot_hash, $new_bot_options, $old_options, true);
 
             return $stored_result ;
         }

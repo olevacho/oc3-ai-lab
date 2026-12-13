@@ -80,6 +80,9 @@ if (!class_exists('OC3AiLab_AdminConfigController')) {
             }
 
             
+            update_option(OC3AILAB_PREFIX_LOW . 'use_entersend',
+                ($_POST['oc3ailab_chatbot_use_entersend'] ?? '') === 'on' ? 1 : 0);
+
             if (isset($_POST['oc3ailab_debug'])) {
                 if($_POST['oc3ailab_debug'] == 'on'){
                    update_option(OC3AILAB_PREFIX_LOW . 'debug', 1);

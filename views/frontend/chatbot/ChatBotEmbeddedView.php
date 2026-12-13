@@ -14,7 +14,7 @@ if (!class_exists('OC3AiLab_ChatBotEmbeddedView')) {
                 //var_dump($data_parameters);
                 wp_enqueue_style('oc3ailab-custom-css');
                 $use_markdown =  (int) get_option(OC3AILAB_PREFIX_LOW . 'use_markdown', 0);
-                $use_entersend =  (int) get_option(OC3AILAB_PREFIX_LOW . 'use_entersend', 0);
+                $use_entersend =  (int) get_option(OC3AILAB_PREFIX_LOW . 'use_entersend', 1);
                 $imm = 'img';
                 $display_custom_css = false;
                 $chatbot_picture_url = isset($data_parameters[OC3AILAB_CHATGPT_BOT_OPTIONS_PREFIX.'chatbot_picture_url']) && strlen($data_parameters[OC3AILAB_CHATGPT_BOT_OPTIONS_PREFIX.'chatbot_picture_url']) > 0?esc_html($data_parameters[OC3AILAB_CHATGPT_BOT_OPTIONS_PREFIX.'chatbot_picture_url']): OC3AILAB_URL."/views/resources/img/chatbot.svg";

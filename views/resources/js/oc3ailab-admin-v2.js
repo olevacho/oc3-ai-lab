@@ -480,11 +480,8 @@ class Oc3ailabChatGptManager extends Oc3ailabStyledBotManager{
             document.querySelector('#oc3ailab_chatbot_chatbot_name'+itmsuffix).value = bot_options['chatbot_name'];
             document.querySelector('#oc3ailab_chatbot_compliance_text'+itmsuffix).value = bot_options['compliance_text'];
             
-            document.querySelector('#oc3ailab_shortcode').innerHTML = '[oc3ailab_chatbot bot_id="'+oc3ailab_bots[str_bot_id]['hash_code']+'"]';
-            let oc3ailab_selected_bot_info = document.querySelectorAll('.oc3ailab_selected_bot_info');
-            Array.from(oc3ailab_selected_bot_info).forEach((oc3alelement, index) => {
-                oc3alelement.innerHTML = 'Bot ID: '+oc3ailab_bots[str_bot_id]['id'] +' Bot Shortcode: '+ '[oc3ailab_chatbot bot_id="'+oc3ailab_bots[str_bot_id]['hash_code']+'"]';;//oc3ailab_bots[str_bot_id]['hash_code']+' ID: '+oc3ailab_bots[str_bot_id]['id'];
-            });
+            this.renderChatbotShortcode(oc3ailab_bots[str_bot_id]['hash_code'],
+                document.querySelector('#oc3ailab_chatbot_chatbot_name' + itmsuffix).value, bot_id);
             let oc3alaccessguest = document.querySelector('#oc3ailab_access_for_guests'+itmsuffix);
             
             if(oc3alaccessguest){
@@ -564,6 +561,26 @@ class Oc3ailabChatGptManager extends Oc3ailabStyledBotManager{
         }
     }
     
+    renderChatbotShortcode(hash = '', name = '', id = '') {
+        const nameSpan = document.getElementById('oc3ailab_selected_chatbot_name');
+        const shortcodeSpan = document.getElementById('oc3ailab_shortcode');
+        const references = {
+            "'": '&#39;', '"': '&#34;', '&': '&#38;', '[': '&#91;', ']': '&#93;',
+            '<': '&#60;', '>': '&#62;', '\\': '&#92;', '\u00a0': '&#160;', '\u200b': '&#8203;'
+        };
+        const label = name.replace(/['"&[\]<>\\\u00a0\u200b]/g, character => references[character]);
+        const shortcode = hash ? '[oc3ailab_chatbot bot_id="' + hash + '" label="' + label + '"]' : '[oc3ailab_chatbot]';
+        shortcodeSpan.textContent = shortcode;
+        nameSpan.textContent = hash ? name : '';
+        nameSpan.hidden = !hash || name === '';
+
+        if (hash) {
+            document.querySelectorAll('.oc3ailab_selected_bot_info').forEach(element => {
+                element.textContent = 'Bot ID: ' + id + ' Bot Shortcode: ' + shortcode;
+            });
+        }
+    }
+
     newBot(e,options,itmsuffix) {
         e.preventDefault();
         /*let submit_btn = document.querySelector('#oc3ailab_submit' + itmsuffix);
@@ -572,6 +589,7 @@ class Oc3ailabChatGptManager extends Oc3ailabStyledBotManager{
         }*/
         document.querySelector('#oc3ailab_idbot' + itmsuffix).value = '0';
         document.querySelector('#oc3al_chatbot_hash' + itmsuffix).value = 'generatenew';
+        this.renderChatbotShortcode();
         document.querySelector('#oc3ailab_chatbot_position' + itmsuffix).value = options.position;
         document.querySelector('#oc3ailab_chatbot_icon_position' + itmsuffix).value = options.icon_position;
         document.querySelector('#oc3ailab_chatbot_width_metrics' + itmsuffix).value = options.chat_width_metrics;
@@ -672,7 +690,6 @@ class Oc3ailabChatGptManager extends Oc3ailabStyledBotManager{
         }
         let genForm = jQuery('#oc3ailab_chatbot_edit_form');
         let data = genForm.serialize();
-        console.log(data);
         this.putLoader(this.rowsContainerId, 'left', -70);
         this.performRequestCall(this.saveBotCallbacks(), data);
         //oc3al_performAjax.call(oc3al_chatbot_general_tab_dynamic, data);
@@ -717,15 +734,14 @@ class Oc3ailabChatGptManager extends Oc3ailabStyledBotManager{
         document.querySelector('#oc3ailab_idbot'+this.appSuffix).value = id_bot;
         document.querySelector('#oc3al_chatbot_hash'+this.appSuffix).value = bothash_code;
         //set new id
-        
+        if (res.result === 200) {
+            this.renderChatbotShortcode(bothash_code, res.bot.bot_options?.chatbot_name ?? '', id_bot);
+        }
+
         if(new_bot){
             document.querySelector(this.searchInputId).value = '';//set search field t empty string
             document.querySelector(this.rowPageId).value = 1;//set page 1
             let boundAjaxSuccessUpdate = this.ajaxSuccessUpdateBot.bind(this);
-            let oc3ailab_selected_bot_info = document.querySelectorAll('.oc3ailab_selected_bot_info')
-            Array.from(oc3ailab_selected_bot_info).forEach((oc3alelement, index) => {
-                oc3alelement.innerHTML = ' ';
-            });
             this.displayAlert(this.messageNewSuccess);
             this.loadRows('.oc3ailab_bloader.oc3ailab_gbutton_container', 'left', -70,boundAjaxSuccessUpdate);
             return;
@@ -826,7 +842,6 @@ class Oc3ailabChatGptManager extends Oc3ailabStyledBotManager{
         }
         oc3ailab_position_span.innerHTML = botoptions.position;
         
-        document.querySelector('#oc3ailab_shortcode'+this.appSuffix).innerHTML = '[oc3ailab_chatbot bot_id="'+res.bot.hash_code+'"]';
         this.rowItems[id_bot].bot_options = botoptions;
         if(('type_of_chatbot' in res.bot)){
             let provider = res.bot.type_of_chatbot;
@@ -993,13 +1008,13 @@ class Oc3ailabChatGptManager extends Oc3ailabStyledBotManager{
 
 
 class Oc3ailabUtils{
-    CopyToClipboardInnerHtml(e,elementid){
+    CopyToClipboardInnerHtml(e,elementid,asText = false){
         e.preventDefault();
         let tarea = document.querySelector('#'+elementid);
         if(!tarea){
             return;
         }
-        let lxt = tarea.innerHTML;
+        let lxt = asText ? tarea.textContent : tarea.innerHTML;
         if (!navigator.clipboard) {
             return;
         }

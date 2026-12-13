@@ -14,7 +14,7 @@ if (!class_exists('OC3AiLab_ChatBotClassicHistoryView')) {
                 ob_start();
                 //var_dump($data_parameters);
                 $use_markdown =  get_option(OC3AILAB_PREFIX_LOW . 'use_markdown', 0);
-                $use_entersend =  (int) get_option(OC3AILAB_PREFIX_LOW . 'use_entersend', 0);
+                $use_entersend =  (int) get_option(OC3AILAB_PREFIX_LOW . 'use_entersend', 1);
                 $imm = 'img';
                 $id_closed_bot = '';
                 $id_open_bot = '';

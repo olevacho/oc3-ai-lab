@@ -7,7 +7,9 @@
   Author URI: https://github.com/olevacho
   Text Domain: oc3-ai-lab
   Domain Path: /lang
-  Version: 1.0.2
+  Version: 1.0.3
+  Requires at least: 6.2
+  Requires PHP: 7.1
   License:  GPL-2.0+
   License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
   This program is free software; you can redistribute it and/or modify
@@ -25,9 +27,8 @@
   Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
-if (version_compare('5.3', phpversion(), '>')) {
-    /* translators: placeholder mean current version of PHP */
-    die(sprintf(esc_html__('We are sorry, but you need to have at least PHP 5.3 to run this plugin (currently installed version: %s) - please upgrade or contact your system administrator.','oc3-ai-lab'), esc_html(phpversion())));
+if (version_compare(PHP_VERSION, '7.1', '<') || version_compare(get_bloginfo('version'), '6.2', '<')) {
+    return;
 }
 
 //Define constants
@@ -42,7 +43,7 @@ define('OC3AILAB_PLUGIN_FILE', __FILE__);
 define('OC3AILAB_TEXT_DOMAIN', 'oc3-ai-lab');
 define( 'OC3AILAB_CHATGPT_BOT_PREFIX', 'oc3ailab_chatbot_' );
 define( 'OC3AILAB_CHATGPT_BOT_OPTIONS_PREFIX', 'oc3ailab_chatbot_opt_' );
-define('OC3AILAB_VERSION', '1.0.2');
+define('OC3AILAB_VERSION', '1.0.3');
 //Init the plugin
 require_once OC3AILAB_PATH . '/lib/helpers/Utils.php';
 require_once OC3AILAB_PATH . '/lib/OC3AiLab.php';

@@ -78,6 +78,20 @@ $extra_right_blocks = apply_filters('oc3ailab_extra_config_right_blocks', []);
                                     </div>
                                 </div>
 
+                                <div class="oc3ailab_block_content">
+                                    <div class="oc3ailab_row_header">
+                                        <label for="oc3ailab_chatbot_use_entersend"><?php esc_html_e('Use Enter to send messages', 'oc3-ai-lab'); ?></label>
+                                    </div>
+                                    <div class="oc3ailab_row_content oc3ailab_pr">
+                                        <input type="checkbox" id="oc3ailab_chatbot_use_entersend"
+                                               name="oc3ailab_chatbot_use_entersend" value="on"
+                                               <?php checked((int) get_option(OC3AILAB_PREFIX_LOW . 'use_entersend', 1), 1); ?>>
+                                        <p class="oc3ailab_input_description">
+                                            <?php esc_html_e('When enabled, Enter sends the message and Shift+Enter inserts a new line. When disabled, Ctrl+Enter sends the message.', 'oc3-ai-lab'); ?>
+                                        </p>
+                                    </div>
+                                </div>
+
                                 <div class="oc3ailab_block_content" >
                                     <div class="oc3ailab_row_header">
                                         <label for="oc3ailab_response_timeout">

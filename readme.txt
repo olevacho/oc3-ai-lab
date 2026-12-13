@@ -2,14 +2,14 @@
 Name: OC3 AI Lab
 Contributors: oc3dots 
 Tags: chatbot, gpt,  AI, AI Agent,  openai
-Requires at least: 5.6 
+Requires at least: 6.2
 Tested up to: 6.9
-Requires PHP: 7.0
+Requires PHP: 7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 
-Create multiple AI chatbots with OpenAI, Claude, xAI, DeepSeek models with different styles, AI Agents with Chatkit ...
+Create AI chatbots with OpenAI, Claude, xAI, DeepSeek, or n8n workflows. Build AI agents with ChatKit.
 
 == Description ==
 
@@ -22,9 +22,9 @@ OC3 AI Lab is plugin for WordPress powered by any model you can choose from Open
 
 ### Features
 * AI powered chatbot
+* Connect chatbots to n8n Cloud or self-hosted n8n workflows, with configurable authentication, conversation memory, workflow templates, and diagnostics.
 * Multiple different chatbots with different style and behavior for different website pages
-* AI Agents using visual OpenAI Agent [Workflow Builder](https://platform.openai.com/agent-builder) and ChatKit
-* Chat bot that uses a cutting-edge models: GPT-5.x, GPT-4o , GPT-4.5, Claude, Grok, Deepseek
+* Chat bot that uses a cutting-edge models: GPT-5.x, GPT-6.x, Claude, Grok, Deepseek
 * Content aware AI chatbot using semantic search via embedding content
 * Option to choose if the chatbot is only visible to registered visitors or not
 * Conversation Logging. Recording and saving chat interactions between users and the chatbot
@@ -41,6 +41,25 @@ OC3 AI Lab is plugin for WordPress powered by any model you can choose from Open
 
 
  
+### n8n integration
+
+Open **OC3 AI Lab → Chatbot → Chatbots**, create or edit a chatbot, and select **n8n** as the API provider. Download either workflow template from the n8n settings panel. Import it into n8n, configure the OpenAI credential used by the template, activate the workflow, and paste its **Production Webhook URL** into the chatbot. Select the matching memory and webhook authentication settings. Review and acknowledge the Security Tips, then save the chatbot.
+
+* **Managed by n8n** uses the workflow's Simple Memory node, keyed by the session ID sent by OC3 AI Lab.
+* **Managed by OC3 AI Lab** sends recent user and assistant turns as a `history` array. Use **Maximum History Messages** to set the limit. The workflow adds the current message to that history before requesting a reply.
+
+The templates use `chatInput` and `sessionId` for requests and expect a nonempty string in the JSON reply's `output` field. The OC3-managed template also uses `history`. To connect a custom workflow, match its request and reply fields in **Advanced settings**, where the request timeout can also be set.
+
+Choose **None**, **Header Auth**, **Basic Auth**, or **Bearer Token** to match the webhook. Saved secret values are masked. Leave the secret field blank to retain the credential for the same webhook URL. Enter a credential again when changing the URL. The n8n credential used by a workflow's model node is configured separately in n8n.
+
+**Test Connection** is available for a saved configuration with no unsaved changes. It sends a test message with a separate session ID and checks for a usable reply. This runs the actual workflow and can trigger external actions or API charges.
+
+**Protected mode** is the default. Public endpoints require HTTPS. Trusted administrators can allow private network endpoints or disable the additional endpoint checks to use **Unrestricted mode**. On multisite, those changes require a network super administrator with the required settings access. TLS certificate verification defaults to on and HTTP redirects default to off. In Protected mode, redirect targets are checked and authentication headers are removed on cross-origin redirects. In Unrestricted mode, WordPress handles allowed redirects.
+
+The plugin requires WordPress 6.2 or newer and PHP 7.1 or newer. It uses the WordPress HTTP API and can work without PHP cURL when the Streams transport is available. Protected mode validates DNS answers and pins the destination only when the transport and request configuration support it. DNS can change between validation and connection when pinning is unavailable. WordPress proxy settings and HTTP hooks can affect requests, and third-party diagnostics may see URLs and responses. The response body limit is 1 MiB, and encoded response bodies are unsupported. Configure workflow replies to exclude confidential information. The plugin redacts exact matches for selected credentials, with no general detection of secrets or URL query values.
+
+Enable **error logging** per chatbot to record request diagnostics. Use **View Error Logs** and **Clear Error Logs** to inspect or remove those entries. Entries are paginated and subject to 30-day retention through WordPress scheduled cleanup.
+
 ### Content aware feature for AI chatbot.
 
 
@@ -74,7 +93,7 @@ For more details of how RAG works see this [article](https://help.openai.com/en/
 ### Chat GPT Models configuration. 
 
 3.Switch to Models tab. Click on the 'Refresh from OpenAI' button. It updates models from OpenAI server.
-4.Select Models which you want to use in different functions of our plugin. Finally click 'Save' button.  Select the Edit checkbox for models that will be used with chatbots and text manipulation. Select the Expert checkbox for models to be used in the Expert playground. Remember that not all models are suitable for chatbots and word processing. That means you can get error response like this one 'This is not a chat model and thus not supported in the v1/chat/completions endpoint. Did you mean to use v1/completions?' when you try to use them. As of today's date (July 2024)  we recommend to select gpt-3.5-turbo, gpt-3.5-turbo-16k-0613, gpt-4 versions, gpt-4-turbo-preview  and gpt-4-turbo versions.   You can play with selection and deselection models to find best that fit to your needs. 
+4.Select Models which you want to use in different functions of our plugin. Finally click 'Save' button.  Select the Edit checkbox for models that will be used with chatbots and text manipulation. Select the Expert checkbox for models to be used in the Expert playground. Remember that not all models are suitable for chatbots and word processing. That means you can get error response like this one 'This is not a chat model and thus not supported in the v1/chat/completions endpoint. Did you mean to use v1/completions?' when you try to use them.  You can play with selection and deselection models to find best that fit to your needs. 
 For more information about selecting models [read](https://platform.openai.com/docs/models/)
 
 ### AI Chatbot setup.

@@ -374,10 +374,6 @@ if (!class_exists('OC3AiLab_AdminChatBotController')) {
                 $r['result'] = 500;
                 $r['msg'] = __('Error','oc3-ai-lab');
             }
-            $def_bot = $this->model->getChatBotSettings('default');
-            if(is_object($def_bot) && isset($def_bot->type_of_chatbot) && $def_bot->type_of_chatbot != 1){
-                $this->model->updateTypeOFChatBot('default',1);
-            }
             $def_bot2 = $this->model->getChatBotSettings('assistant');
             if(is_object($def_bot2) && isset($def_bot2->type_of_chatbot) && $def_bot2->type_of_chatbot != 2){
                 $this->model->updateTypeOFChatBot('assistant',2);

@@ -111,11 +111,13 @@ if (!class_exists('OC3AiLab_ChatBotLogModel')) {
             }
         }
 
-        public function getLogRecord($id = 0) {
+        public function getLogRecord($id = 0, $raw = false) {
             global $wpdb;
             $row = $wpdb->get_row(/* phpcs:ignore WordPress.DB.DirectDatabaseQuery */
                     $wpdb->prepare("SELECT * FROM " . $wpdb->prefix . "oc3ailab_messages_log WHERE id = %d  ", [(int) $id]));
-            $this->filterLogFields($row);
+            if (!$raw) {
+                $this->filterLogFields($row);
+            }
             return $row;
         }
 
